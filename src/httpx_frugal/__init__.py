@@ -5,7 +5,7 @@ from httpx_frugal.client import RateLimitedCacheClient
 from httpx_frugal.exceptions import HTTPRateLimitError
 from httpx_frugal.ttl import request_with_ttl
 
-__version__ = "0.2.0"
+__version__ = "0.2.2"
 
 __all__ = [
     "AsyncRateLimitedCacheClient",

@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.2.2] - 2026-11-28
+
+### Changed
+
+- Package metadata: author is Brian Pond (was the placeholder "httpx-frugal contributors").
+
+### Fixed
+
+- `httpx_frugal.__version__` reported `0.2.0` in 0.2.1; it now matches the package version.
+
 ## [0.2.1] - 2026-05-22
 
 ### Changed
