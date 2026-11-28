@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.2.1] - 2026-05-22
+
+### Changed
+
+- Project URLs point to https://github.com/brian-pond/httpx-frugal (0.2.0 pointed to a
+  placeholder `httpx-frugal` organization).
+- Development status raised from Beta to Production/Stable.
+
+(The version bump itself was committed later, on 2026-10-04; the release on PyPI is from
+2026-05-22.)
+
 ## [0.2.0] - 2026-05-16
 
 ### Added

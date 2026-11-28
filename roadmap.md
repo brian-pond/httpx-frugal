@@ -4,31 +4,22 @@ An httpx client with persistent caching and rate limiting, designed for data pip
 
 ---
 
-## Bugs / Issues to Fix Before Publishing
+## Status
 
-- **`would_hit_cache` uses private hishel APIs.** `_httpx_to_internal` and `vary_headers_match` are underscore-prefixed internals. A hishel breaking release will silently break this method. Either find a stable alternative or document the fragility prominently.
+Published on PyPI (0.2.0 on 2026-05-16, 0.2.1 on 2026-05-22). Everything that was listed
+here as "fix before publishing" and "missing core features" shipped in 0.2.0 (see
+`CHANGELOG.md`):
 
-- **`assert validate_rate_list` is unsafe.** `assert` statements are removed in optimized mode (`python -O`). Replace with an explicit `ValueError`.
+- `validate_rate_list` raises `ValueError` instead of `assert`.
+- `use_file_lock` is a constructor parameter.
+- Print statements replaced with `logging.getLogger(__name__)`.
+- The in-file test moved to `tests/`.
+- Async client, `blocking` mode, `tokens_available(domain)`, per-request TTL, and
+  `clear_cache_for(url)`.
+- `would_hit_cache` still uses hishel internals; the fragility is documented in the README
+  and hishel is pinned `>=1.2,<2`.
 
-- **`use_file_lock=False` is hardcoded.** Multi-process safety should be a constructor parameter, not a buried constant.
-
-- **Print statements in `DomainRateLimitedTransport`.** Not appropriate for a library. Replace with `logging.getLogger(__name__)`.
-
-- **`test_http_client` lives in the library file.** Move to `tests/`.
-
----
-
-## Missing Core Features
-
-- **Async support.** `httpx.AsyncClient`, `AsyncCacheTransport`, `AsyncSqliteStorage`. Without this the library blocks the event loop and cannot be used in FastAPI, Dagster async ops, or any async pipeline framework.
-
-- **`blocking` mode exposed.** Currently hardcoded to `False`. Pipeline users often want to wait for a token rather than immediately raise an exception.
-
-- **Rate limit introspection.** No way for the caller to ask "how many tokens do I have left?" Useful for pipelines that want to throttle proactively or log quota status.
-
-- **Per-request TTL override.** hishel already supports `hishel_ttl` as a request extension. Expose this cleanly so callers can set a different TTL for specific endpoints.
-
-- **Cache invalidation by URL.** `clear_cache()` deletes everything. Add `clear_cache_for(url)` for surgical invalidation.
+What remains is below.
 
 ---
 
@@ -57,18 +48,10 @@ Both hishel and pyrate-limiter already support Redis — it is mostly wiring.
 
 ## Packaging Checklist
 
-- [ ] `pyproject.toml` with proper metadata, classifiers, and optional dependency groups (`redis`, `async`)
-- [ ] `README.md` with quickstart example
-- [ ] `CHANGELOG.md`
-- [ ] `tests/` directory with at least one integration test using a mock transport
+- [x] `pyproject.toml` with proper metadata, classifiers, and optional dependency groups (`async`, `http2`; `redis` waits for a Redis backend)
+- [x] `README.md` with quickstart example
+- [x] `CHANGELOG.md`
+- [x] `tests/` directory with at least one integration test using a mock transport
 - [ ] GitHub Actions CI (lint, test, publish to PyPI on tag)
-- [ ] Minimum Python version declaration (currently uses 3.10+ union syntax `X | Y`)
-- [ ] Pin or bound hishel and pyrate-limiter versions given reliance on their internals
-
----
-
-## Recommended Package Name
-
-**`httpx-frugal`**
-
-Distinctive, searchable, and communicates the value proposition: don't waste rate limit tokens.
+- [x] Minimum Python version declaration (`requires-python = ">=3.11"`)
+- [x] Pin or bound hishel and pyrate-limiter versions given reliance on their internals
